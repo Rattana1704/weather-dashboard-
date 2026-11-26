@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Weather Dashboard Reference Prototype</title>
+  <style>
+    *{box-sizing:border-box}body{font:17px/1.5 system-ui,sans-serif;background:#edf3fa;color:#17273e;margin:0;padding:40px 24px}main{max-width:950px;margin:auto}header{display:flex;justify-content:space-between;gap:20px;align-items:center}h1{font-size:32px;margin:10px 0}p{color:#52637b}button,select{font:inherit;padding:10px 16px;border:1px solid #9fb0c6;border-radius:8px;background:white;color:#17273e;cursor:pointer}button[aria-pressed=true]{background:#193d76;color:white}.label{font-size:14px;letter-spacing:.08em;text-transform:uppercase}.current{margin:24px 0;background:white;padding:28px;border-radius:18px}.temp{font-size:64px;line-height:1.2;margin:12px 0}.stats{display:flex;gap:32px;flex-wrap:wrap}.days{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.day{padding:18px;background:white;border-radius:12px}.day p{margin:8px 0}.badge{display:inline-block;background:#e0eafb;padding:5px 10px;border-radius:6px;font-size:14px}a{color:#193d76}@media(max-width:640px){body{padding:22px 16px}header{align-items:start;flex-direction:column}.days{grid-template-columns:repeat(2,1fr)}.stats{gap:18px}}
+  </style>
+</head>
+<body><main>
+  <span class="badge">GenAI reference prototype · Fixed sample data</span>
+  <header><div><h1>City Weather Dashboard</h1><p>A finished reference for a reconstruction exercise.</p></div><div><label for="city">City </label><select id="city"><option>Stockholm</option><option>London</option><option>Tokyo</option></select></div></header>
+  <div><button id="c" aria-pressed="true">°C</button> <button id="f" aria-pressed="false">°F</button></div>
+  <section class="current" aria-live="polite" id="current"></section>
+  <h2>Five day forecast</h2><div class="days" id="days"></div>
+  <p>Sample dates: 25–29 November 2026. These values are fictional, not a current forecast.</p>
+  <p><a href="../">Open the recreated dashboard</a></p>
+<script>
+const cities={Stockholm:{country:'Sweden',temp:4,feels:1,wind:14,humidity:82,description:'Overcast',max:[5,4,6,3,2],min:[1,0,2,-1,-2],conditions:['Overcast','Rain','Partly cloudy','Snow','Clear sky']},London:{country:'United Kingdom',temp:11,feels:9,wind:18,humidity:76,description:'Light rain',max:[12,13,11,10,12],min:[7,8,6,5,7],conditions:['Rain','Overcast','Partly cloudy','Rain','Clear sky']},Tokyo:{country:'Japan',temp:16,feels:16,wind:9,humidity:58,description:'Clear sky',max:[18,17,19,16,15],min:[10,9,11,8,7],conditions:['Clear sky','Partly cloudy','Clear sky','Rain','Overcast']}};
+let fahrenheit=false;
+function temperature(value){return Math.round(fahrenheit?value*9/5+32:value)+'°'+(fahrenheit?'F':'C')}
+function render(){const name=document.getElementById('city').value;const d=cities[name];document.getElementById('c').setAttribute('aria-pressed',String(!fahrenheit));document.getElementById('f').setAttribute('aria-pressed',String(fahrenheit));document.getElementById('current').innerHTML='<div class="label">'+name+', '+d.country+'</div><div class="temp">'+temperature(d.temp)+'</div><p>'+d.description+'</p><div class="stats"><span>Feels like <strong>'+temperature(d.feels)+'</strong></span><span>Wind <strong>'+d.wind+' km/h</strong></span><span>Humidity <strong>'+d.humidity+'%</strong></span></div>';document.getElementById('days').innerHTML=d.max.map((t,i)=>'<article class="day"><strong>'+['Wed 25','Thu 26','Fri 27','Sat 28','Sun 29'][i]+'</strong><p>'+d.conditions[i]+'</p><p>High '+temperature(t)+'</p><p>Low '+temperature(d.min[i])+'</p></article>').join('')}
+document.getElementById('city').onchange=render;document.getElementById('c').onclick=()=>{fahrenheit=false;render()};document.getElementById('f').onclick=()=>{fahrenheit=true;render()};render();
+</script></main></body></html>

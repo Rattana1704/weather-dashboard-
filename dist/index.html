@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#3366ed"><meta name="description" content="A clear view of your day. Explore current weather, hourly trends and a five-day forecast with Skyward.">
+<title>Skyward — Weather Dashboard</title>
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<aside class="sidebar">
+<a class="brand" href="./" aria-label="Skyward home"><span class="brand-symbol">☀</span> skyward<span class="brand-period">.</span></a>
+<div class="workspace-label">YOUR WEATHER, AT A GLANCE</div>
+<nav aria-label="Main navigation"><button class="nav-item active" data-view="overview"><span>◫</span> Overview</button><button class="nav-item" data-view="hourly"><span>◷</span> Hourly forecast</button><button class="nav-item" data-view="guide"><span>▤</span> Project guide</button></nav>
+<div class="locations-heading"><span>SAVED LOCATIONS</span><button id="save-location" aria-label="Save current location" title="Save current location">+</button></div>
+<div id="saved-locations"></div>
+<div class="sidebar-bottom"><div class="project-mark">BUILT TO EXPLORE</div><p>A little clarity.<br>A better day.</p><a href="./reference/">View reference prototype <span>↗</span></a></div>
+<div class="profile"><span class="avatar">SW</span><div><strong>Weather explorer</strong><span>Personal dashboard</span></div></div>
+</aside>
+<div class="page">
+<header class="topbar"><div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumb">Overview</strong></div><div class="top-actions"><span class="today" id="today"></span><div class="unit-switch" role="group" aria-label="Temperature unit"><button id="celsius" aria-pressed="true">°C</button><button id="fahrenheit" aria-pressed="false">°F</button></div></div></header>
+<main id="main">
+<section id="weather-view">
+<div class="page-heading"><div><div class="eyebrow">A CLEARER PICTURE OF YOUR DAY</div><h1>Weather overview<span>.</span></h1><p>Check the sky before you step outside.</p></div><button class="button location-button" id="locate"><span>◎</span> Use my location</button></div>
+<div class="toolbar"><form id="search-form" role="search"><span class="search-icon" aria-hidden="true">⌕</span><label class="sr-only" for="city-search">Search for a city</label><input id="city-search" type="search" placeholder="Search for a city…" autocomplete="off" minlength="2" required><button type="submit">Search</button></form><div class="data-controls"><span id="data-status" class="status">Demo data</span><button id="load-live" class="text-button">Load live weather</button></div></div>
+<div id="search-results" class="search-results" hidden></div><p id="notice" role="status" aria-live="polite"></p>
+<div class="weather-grid">
+<section class="current-card" aria-label="Current weather"><div class="current-top"><div><div class="current-kicker">CURRENT WEATHER</div><h2 id="city-name">Stockholm <span>SE</span></h2><p id="local-time">Wednesday, 25 November · Demo</p></div><span class="weather-tag" id="weather-tag">Overcast</span></div><div class="current-middle"><div><div class="big-temperature" id="temperature">4<span>°</span></div><p id="feels-like">Feels like 1°</p></div><div id="hero-icon" class="hero-icon" aria-hidden="true"></div></div><div class="current-bottom"><span id="high-low">High 5° <span class="divider">/</span> Low 1°</span><span id="current-summary">A cloudy day ahead</span></div><div class="sky-orb orb-one"></div><div class="sky-orb orb-two"></div></section>
+<section class="highlights" aria-labelledby="highlights-title"><div class="section-heading"><h2 id="highlights-title">Today's highlights</h2><span class="subtle">The details that matter</span></div><div class="highlight-grid"><article class="metric"><div class="metric-top"><span>Humidity</span><span class="metric-icon">♧</span></div><div class="metric-value" id="humidity">82<span>%</span></div><div class="meter"><i id="humidity-bar"></i></div><p>Relative humidity</p></article><article class="metric"><div class="metric-top"><span>Wind speed</span><span class="metric-icon">≋</span></div><div class="metric-value" id="wind">14<span> km/h</span></div><p id="wind-direction" class="metric-footer">From the southwest</p></article><article class="metric"><div class="metric-top"><span>UV index</span><span class="metric-icon">☀</span></div><div class="metric-value" id="uv">1<span class="mini-badge">Low</span></div><div class="uv-meter"></div><p>Daily maximum</p></article><article class="metric"><div class="metric-top"><span>Sunset</span><span class="metric-icon">◒</span></div><div class="metric-value" id="sunset">15:03</div><p id="sunrise" class="metric-footer">Sunrise at 08:03</p></article></div></section>
+</div>
+<section class="chart-card" aria-labelledby="hourly-title"><div class="section-heading"><div><h2 id="hourly-title">The next 24 hours</h2><p>A little planning goes a long way.</p></div><div class="chart-toggle" role="group" aria-label="Chart metric"><button id="chart-temperature" aria-pressed="true">Temperature</button><button id="chart-rain" aria-pressed="false">Rain chance</button></div></div><div id="chart" role="img" aria-label="Hourly weather chart"></div><div id="hourly-list" class="hourly-list" hidden></div></section>
+<section class="forecast-section" aria-labelledby="forecast-title"><div class="section-heading"><h2 id="forecast-title">Your 5-day forecast</h2><span class="subtle">A look at what's ahead</span></div><div id="forecast" class="forecast-grid"></div></section>
+<div class="bottom-note"><span>Forecasts change. Stay curious, stay prepared.</span><span>Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> · <span id="updated">Illustrative demo</span></span></div>
+</section>
+<section id="guide-view" hidden><div class="page-heading"><div><div class="eyebrow">FROM REFERENCE TO RECONSTRUCTION</div><h1>Behind the dashboard<span>.</span></h1><p>The research, decisions, and process behind Skyward.</p></div><button class="button" id="download-docs">Download report</button></div><div class="guide-intro"><span class="guide-badge">REVERSE ENGINEERING PROJECT</span><h2>Observe. Deconstruct. Rebuild.</h2><p>This project starts with a small, finished reference prototype. Its visible behavior is broken into requirements, reconstructed with separate modules, and extended with live weather. The reference is an original educational example, not a copied commercial product.</p><a href="./reference/">Open the reference prototype</a></div><div class="guide-tabs" role="group" aria-label="Project documentation"><button data-guide="research" aria-pressed="true">Research</button><button data-guide="implementation" aria-pressed="false">Implementation</button><button data-guide="completion" aria-pressed="false">Completion</button><button data-guide="problems" aria-pressed="false">Problems & solutions</button><button data-guide="video" aria-pressed="false">Video & GitHub</button></div><article id="guide-content" class="guide-content"></article></section>
+</main>
+</div>
+<div class="toast" role="status" id="toast" hidden></div>
+</body></html>

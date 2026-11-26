@@ -1,0 +1,11 @@
+{
+  "name": "weather-dashboard-reverse-engineering",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "sync-docs": "node tools/sync-docs.mjs"
+  }
+}
